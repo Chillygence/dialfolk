@@ -1,0 +1,38 @@
+{
+  "name": "dialfolk",
+  "version": "0.1.0",
+  "description": "Your own AI phone assistant: Claude answers your number, takes messages, places calls and does the follow-up work.",
+  "license": "MIT",
+  "author": "Chillygence",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "dialfolk": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "setup.js",
+    "wrangler.jsonc",
+    "google",
+    "routines",
+    "skill",
+    "src",
+    "test"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chillygence/dialfolk.git"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "setup": "node setup.js",
+    "uninstall": "node setup.js uninstall",
+    "test": "node --test",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

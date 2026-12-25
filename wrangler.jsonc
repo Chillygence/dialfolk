@@ -1,0 +1,10 @@
+{
+  "name": "dialfolk",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "exports": { "Store": { "type": "durable-object", "storage": "sqlite" } }
+}
