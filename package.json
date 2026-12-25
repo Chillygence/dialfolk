@@ -2,9 +2,17 @@
   "name": "dialfolk",
   "version": "0.1.0",
   "description": "Your own AI phone assistant: Claude answers your number, takes messages, places calls and does the follow-up work.",
+  "keywords": [
+    "claude",
+    "elevenlabs",
+    "twilio",
+    "phone",
+    "voice",
+    "ai-assistant",
+    "cloudflare-workers"
+  ],
   "license": "MIT",
   "author": "Chillygence",
-  "private": true,
   "type": "module",
   "bin": {
     "dialfolk": "cli.js"
@@ -19,10 +27,6 @@
     "src",
     "test"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Chillygence/dialfolk.git"
-  },
   "engines": {
     "node": ">=22.12"
   },

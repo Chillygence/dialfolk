@@ -28,13 +28,12 @@ You also need [Node.js](https://nodejs.org) 22.12 or newer.
 ## Setup
 
 ```sh
-git clone https://github.com/Chillygence/dialfolk.git
-cd dialfolk
-npm install
-npm run setup
+npx dialfolk
 ```
 
-The setup asks for your keys, your number, a PIN, your name, language and greeting. It checks each answer and does the rest itself. If something goes wrong, run it again: it continues where it stopped.
+This creates the folder `dialfolk` and starts the setup in it. The setup asks for your keys, your number, a PIN, your name, language and greeting. It checks each answer and does the rest itself. If something goes wrong, run `npm run setup` in that folder: it continues where it stopped.
+
+The folder holds all the code. To change something, edit it there and run `npm run setup` again.
 
 These parts are optional. Press Enter to skip one, and run the setup again when you want it:
 
@@ -58,7 +57,7 @@ Some steps have no API, so the setup walks you through them:
 
    The routine for your own calls sends its result to your worker. For that, add the worker's address, which the setup shows, to the allowed domains of the routine's cloud environment.
 
-3. **The calling skill**: connect ElevenLabs in your [Claude connectors](https://claude.ai/customize/connectors) and upload `local/phone-call.zip` as a skill. The setup creates that file from [skill/SKILL.md](skill/SKILL.md) with your number and agent filled in. For Claude Code, copy the folder `local/phone-call` to `~/.claude/skills/` instead.
+3. **The calling skill**: connect ElevenLabs in your [Claude connectors](https://claude.ai/customize/connectors) and upload `local/phone-call.zip` as a skill. The setup creates that file from `skill/SKILL.md` with your number and agent filled in. For Claude Code, copy the folder `local/phone-call` to `~/.claude/skills/` instead.
 
 ## Using it
 
@@ -90,7 +89,7 @@ Claude waits for the call to end and shows you the outcome, the transcript and t
 | All callers together | 20 calls and about 30 minutes in 24 hours |
 | Per call | 5 minutes |
 
-Calls over a limit get a busy signal and cost nothing. The limits also apply to you. To change them, edit [src/limits.js](src/limits.js) and run the setup again. The second try for unanswered calls is set in the same file. Outgoing calls have no such limits, so set a spending limit at ElevenLabs and Twilio.
+Calls over a limit get a busy signal and cost nothing. The limits also apply to you. To change them, edit `src/limits.js` and run the setup again. The second try for unanswered calls is set in the same file. Outgoing calls have no such limits, so set a spending limit at ElevenLabs and Twilio.
 
 ## How it works
 
@@ -102,12 +101,12 @@ email  <── Resend <── Worker <── signed webhook <──────�
                          └──> Claude session: calendar, research, summary
 ```
 
-- [src/worker.js](src/worker.js) runs on Cloudflare: it answers Twilio, reports by email and plays recordings.
-- [src/tools.js](src/tools.js) is what the assistant can do during a call. [src/store.js](src/store.js) keeps the planned calls and a copy of your contacts.
-- [google/Code.gs](google/Code.gs) reads your calendar and contacts. It has no permission to change them.
-- [src/agents.js](src/agents.js) defines the two agents: one answers calls, one places them.
-- [src/provision.js](src/provision.js) and [setup.js](setup.js) put everything in place.
-- [skill/SKILL.md](skill/SKILL.md) teaches Claude how to place calls with your agent.
+- `src/worker.js` runs on Cloudflare: it answers Twilio, reports by email and plays recordings.
+- `src/tools.js` is what the assistant can do during a call. `src/store.js` keeps the planned calls and a copy of your contacts.
+- `google/Code.gs` reads your calendar and contacts. It has no permission to change them.
+- `src/agents.js` defines the two agents: one answers calls, one places them.
+- `src/provision.js` and `setup.js` put everything in place.
+- `skill/SKILL.md` teaches Claude how to place calls with your agent.
 
 ElevenLabs compares the PIN on its server. The tools for calls, calendar and contacts exist only behind that check, and the model never sees the right PIN.
 
@@ -130,6 +129,8 @@ To change an answer, such as the PIN or the greeting, delete its line from `.env
 - `URGENT_WORD`: what an urgent SMS and email start with, `URGENT` by default
 
 ## Uninstall
+
+In the folder `dialfolk`:
 
 ```sh
 npm run uninstall
@@ -154,4 +155,4 @@ Routines that start through an API are a preview feature at Anthropic and may ch
 
 `npm test` runs the tests. They need no accounts and place no calls.
 
-Made by [Chillygence](https://github.com/Chillygence), [MIT license](LICENSE). Not affiliated with Anthropic, ElevenLabs, Twilio, Cloudflare or Resend.
+Made by [Chillygence](https://github.com/Chillygence), MIT license. Not affiliated with Anthropic, ElevenLabs, Twilio, Cloudflare or Resend.
