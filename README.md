@@ -28,7 +28,7 @@ You also need [Node.js](https://nodejs.org) 22.12 or newer.
 ## Setup
 
 ```sh
-npx github:Chillygence/dialfolk
+npx dialfolk
 ```
 
 This creates the folder `dialfolk` and starts the setup in it. The setup asks for your keys, your number, a PIN, your name, language and greeting. It checks each answer and does the rest itself. If something goes wrong, run `npm run setup` in that folder: it continues where it stopped.

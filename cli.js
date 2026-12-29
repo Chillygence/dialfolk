@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// "npx github:Chillygence/dialfolk" copies the kit into the folder "dialfolk" and starts the setup there. Run it again to continue.
+// "npx dialfolk" copies the kit into the folder "dialfolk" and starts the setup there. Run it again to continue.
 // With "uninstall" after it, it removes everything the setup created.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
