@@ -16,7 +16,7 @@ Your own AI phone assistant, built from Claude, ElevenLabs and Twilio.
 | Account | What for | Cost |
 | --- | --- | --- |
 | [Claude](https://claude.ai), paid plan | Placing calls from a chat, follow-up work after calls | Your plan's usage |
-| [ElevenLabs](https://elevenlabs.io) | The voice and the conversation, with Claude as the model | Credits per minute |
+| [ElevenLabs](https://elevenlabs.io), paid plan | The voice and the conversation, with Claude as the model. Free accounts [cannot use library voices](https://elevenlabs.io/docs/eleven-creative/voices/voice-library) through the API, and the default voice is one | Your plan, credits per minute |
 | [Twilio](https://www.twilio.com) with a voice number | The phone line | Number and minutes |
 | [Cloudflare](https://dash.cloudflare.com/sign-up) | The small always-on part | Free plan is enough |
 | [Resend](https://resend.com) | The emails | Free plan is enough |
