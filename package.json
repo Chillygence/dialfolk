@@ -11,6 +11,10 @@
     "ai-assistant",
     "cloudflare-workers"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chillygence/dialfolk.git"
+  },
   "license": "MIT",
   "author": "Chillygence",
   "type": "module",

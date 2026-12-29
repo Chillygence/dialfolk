@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// "npx dialfolk" copies the kit into the folder "dialfolk" and starts the setup there. Run it again to continue.
-// "npx dialfolk uninstall" removes everything the setup created.
+// "npx github:Chillygence/dialfolk" copies the kit into the folder "dialfolk" and starts the setup there. Run it again to continue.
+// With "uninstall" after it, it removes everything the setup created.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -11,7 +11,7 @@ const uninstall = process.argv[2] === 'uninstall';
 
 if (!existsSync(join(folder, 'setup.js'))) {
   if (uninstall) {
-    console.error(`There is no ${folder}. Run this where you ran "npx dialfolk".`);
+    console.error(`There is no ${folder}. Run this where you started the setup.`);
     process.exit(1);
   }
   if (existsSync(folder)) {

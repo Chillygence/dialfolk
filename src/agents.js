@@ -3,7 +3,7 @@ import { LIMITS, RECORDING_DAYS } from './limits.js';
 
 const LLM = 'claude-opus-5-5';
 const BACKUP_LLM = 'claude-haiku-5-5';
-const DEFAULT_VOICE = 'cgSgspJ2msm6clMCkdW9'; // Jessica, an ElevenLabs stock voice that speaks every language below.
+const DEFAULT_VOICE = 'OZ0L6eISlOejga3XjDFt'; // Talia, from the ElevenLabs voice library. Their older "default" voices end on 2026-12-31.
 
 // Languages an ElevenLabs agent can switch to during a call (December 2026).
 export const LANGUAGES = ('en zh es hi pt fr de ja ar ko id it nl tr pl ru sv tl fil ms ro uk el cs da fi bg hr sk ta vi no hu af hy as '

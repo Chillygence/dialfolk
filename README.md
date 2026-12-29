@@ -28,7 +28,7 @@ You also need [Node.js](https://nodejs.org) 22.12 or newer.
 ## Setup
 
 ```sh
-npx dialfolk
+npx github:Chillygence/dialfolk
 ```
 
 This creates the folder `dialfolk` and starts the setup in it. The setup asks for your keys, your number, a PIN, your name, language and greeting. It checks each answer and does the rest itself. If something goes wrong, run `npm run setup` in that folder: it continues where it stopped.
@@ -124,7 +124,7 @@ ElevenLabs compares the PIN on its server. The tools for calls, calendar and con
 
 To change an answer, such as the PIN or the greeting, delete its line from `.env` and run `npm run setup` again. These optional lines are never asked for:
 
-- `VOICE_ID`: another ElevenLabs voice
+- `VOICE_ID`: the ID of another voice from the [ElevenLabs voice library](https://elevenlabs.io/app/voice-library)
 - `EMAIL_FROM`: a sender on your own domain, once it is verified at Resend
 - `URGENT_WORD`: what an urgent SMS and email start with, `URGENT` by default
 
